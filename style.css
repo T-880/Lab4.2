@@ -505,3 +505,49 @@ section {
         font-size: 2rem;
     }
 }
+
+/* =========================
+   11. Sidmall med sidopanel
+========================= */
+
+.page-with-sidebar {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.page-content {
+    min-width: 0;
+}
+
+.sidebar {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.sidebar-widget {
+    margin-bottom: 25px;
+}
+
+.sidebar-widget:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar-title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+/* Anpassning för mobiltelefoner och surfplattor */
+@media (max-width: 768px) {
+
+    .page-with-sidebar {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
