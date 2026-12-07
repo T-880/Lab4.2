@@ -1,0 +1,12 @@
+# Operativsystem
+.DS_Store
+Thumbs.db
+
+# Visual Studio Code
+.vscode/
+
+# Miljöfiler
+.env
+
+# Tillfälliga filer
+*.log
