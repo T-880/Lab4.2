@@ -39,7 +39,7 @@ function vinylhornan_setup() {
         )
     );
 
-    // Registrerar huvdmeny.
+    // Registrerar huvudmenyn.
     register_nav_menus(
         array(
             'main-menu' => 'Huvudmeny'
@@ -47,3 +47,21 @@ function vinylhornan_setup() {
     );
 }
 add_action( 'after_setup_theme', 'vinylhornan_setup' );
+
+
+// Registrerar ett widgetområde.
+function vinylhornan_widgets_init() {
+
+    register_sidebar(
+        array(
+            'name'          => 'Sidokolumn',
+            'id'            => 'sidebar-1',
+            'description'   => 'Widgetområde för sidokolumnen.',
+            'before_widget' => '<section class="widget">',
+            'after_widget'  => '</section>',
+            'before_title'  => '<h3 class="widget-title">',
+            'after_title'   => '</h3>',
+        )
+    );
+}
+add_action( 'widgets_init', 'vinylhornan_widgets_init' );
