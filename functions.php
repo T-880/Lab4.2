@@ -1,10 +1,13 @@
 <?php
-
 /**
  * Vinylhörnan – Temafunktioner
+ *
+ * @package Vinylhornan
  */
 
-// Laddar temats CSS.
+/**
+ * Laddar temats CSS.
+ */
 function vinylhornan_enqueue_styles() {
     wp_enqueue_style(
         'vinylhornan-style',
@@ -15,14 +18,15 @@ function vinylhornan_enqueue_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'vinylhornan_enqueue_styles' );
 
-
-// Aktiverar stöd för funktioner i temat.
+/**
+ * Aktiverar stöd för funktioner i temat.
+ */
 function vinylhornan_setup() {
 
     // Aktiverar automatiska sidtitlar.
     add_theme_support( 'title-tag' );
 
-    // Aktiverar utvalda bilder.
+    // Aktiverar utvalda bilder för inlägg och sidor.
     add_theme_support( 'post-thumbnails' );
 
     // Aktiverar HTML5-stöd.
@@ -35,21 +39,22 @@ function vinylhornan_setup() {
             'gallery',
             'caption',
             'style',
-            'script'
+            'script',
         )
     );
 
     // Registrerar huvudmenyn.
     register_nav_menus(
         array(
-            'main-menu' => 'Huvudmeny'
+            'main-menu' => 'Huvudmeny',
         )
     );
 }
 add_action( 'after_setup_theme', 'vinylhornan_setup' );
 
-
-// Registrerar ett widgetområde.
+/**
+ * Registrerar ett widgetområde för sidokolumnen.
+ */
 function vinylhornan_widgets_init() {
 
     register_sidebar(

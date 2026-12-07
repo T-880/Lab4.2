@@ -23,7 +23,7 @@ get_header();
                 i din samling.
             </p>
 
-            <a href="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>" class="button">
+            <a href="<?php echo esc_url(home_url('/kontakt/')); ?>" class="button">
                 Kontakta oss
             </a>
 
@@ -74,10 +74,8 @@ get_header();
 
             <article class="product-card">
 
-                <img
-                    src="<?php echo esc_url( get_template_directory_uri() . '/images/rock.jpg' ); ?>"
-                    alt="Samling av rockalbum på vinyl"
-                >
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/rock.jpg'); ?>"
+                    alt="Samling av rockalbum på vinyl">
 
                 <h3>Rock &amp; Metal</h3>
 
@@ -87,10 +85,8 @@ get_header();
 
             <article class="product-card">
 
-                <img
-                    src="<?php echo esc_url( get_template_directory_uri() . '/images/pop.jpg' ); ?>"
-                    alt="Vinylskivor inom popmusik"
-                >
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/pop.jpg'); ?>"
+                    alt="Vinylskivor inom popmusik">
 
                 <h3>Pop</h3>
 
@@ -100,10 +96,8 @@ get_header();
 
             <article class="product-card">
 
-                <img
-                    src="<?php echo esc_url( get_template_directory_uri() . '/images/jazz.jpg' ); ?>"
-                    alt="Jazzskivor i en vinylsamling"
-                >
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/jazz.jpg'); ?>"
+                    alt="Jazzskivor i en vinylsamling">
 
                 <h3>Jazz &amp; Soul</h3>
 
@@ -166,15 +160,45 @@ get_header();
 
         <div class="news-preview">
 
-            <h3>Välkommen till Vinylhörnan!</h3>
+            <?php
+            $latest_news = new WP_Query(
+                array(
+                    'post_type' => 'post',
+                    'posts_per_page' => 3,
+                )
+            );
+            ?>
 
-            <p>
-                Här hittar du de senaste nyheterna från vår skivbutik.
-            </p>
+            <?php if ($latest_news->have_posts()): ?>
 
-            <a href="<?php echo esc_url( home_url( '/nyheter/' ) ); ?>">
-                Läs våra nyheter →
-            </a>
+                <?php while ($latest_news->have_posts()): ?>
+                    <?php $latest_news->the_post(); ?>
+
+                    <article class="news-item">
+
+                        <h3>
+                            <a href="<?php the_permalink(); ?>">
+                                <?php the_title(); ?>
+                            </a>
+                        </h3>
+
+                        <?php the_excerpt(); ?>
+
+                        <a href="<?php the_permalink(); ?>">
+                            Läs mer →
+                        </a>
+
+                    </article>
+
+                <?php endwhile; ?>
+
+                <?php wp_reset_postdata(); ?>
+
+            <?php else: ?>
+
+                <p>Det finns ännu inga publicerade nyheter.</p>
+
+            <?php endif; ?>
 
         </div>
 
