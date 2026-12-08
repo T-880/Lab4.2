@@ -6,20 +6,28 @@
 get_header();
 ?>
 
-<main class="content-section section">
+<main class="single-page">
 
-    <article class="single-post">
+    <?php
+    while ( have_posts() ) :
+        the_post();
+    ?>
 
-        <?php
-        while ( have_posts() ) :
-            the_post();
-        ?>
+        <!-- Introduktion med rubrik och datum -->
+        <section class="single-post-header">
+
+            <p class="eyebrow">Senaste nytt</p>
 
             <h1><?php the_title(); ?></h1>
 
             <p class="post-date">
                 <?php echo esc_html( get_the_date() ); ?>
             </p>
+
+        </section>
+
+        <!-- Själva nyhetsinlägget -->
+        <article class="single-post">
 
             <?php if ( has_post_thumbnail() ) : ?>
 
@@ -33,13 +41,16 @@ get_header();
                 <?php the_content(); ?>
             </div>
 
-        <?php endwhile; ?>
+            <!-- Tillbaka till nyhetsöversikten -->
+            <div class="single-post-navigation">
+                <a href="<?php echo esc_url( home_url( '/nyheter/' ) ); ?>">
+                    &larr; Tillbaka till nyheter
+                </a>
+            </div>
 
-        <a href="<?php echo esc_url( home_url( '/nyheter/' ) ); ?>">
-            ← Tillbaka till nyheter
-        </a>
+        </article>
 
-    </article>
+    <?php endwhile; ?>
 
 </main>
 
