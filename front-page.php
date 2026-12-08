@@ -2,6 +2,8 @@
 /**
  * Mall för Vinylhörnans startsida.
  *
+ * Hämtar sidans innehåll från ACF-fält.
+ *
  * @package Vinylhornan
  */
 
@@ -12,7 +14,6 @@ $hero_eyebrow = get_field( 'hero_eyebrow' );
 $hero_title   = get_field( 'hero_title' );
 $hero_text    = get_field( 'hero_text' );
 $hero_button  = get_field( 'hero_button' );
-
 ?>
 
 <main>
@@ -80,7 +81,7 @@ $hero_button  = get_field( 'hero_button' );
 
                 <article class="product-card">
 
-                    <?php if ( ! empty( $product_image ) ) : ?>
+                    <?php if ( ! empty( $product_image['url'] ) ) : ?>
                         <img
                             src="<?php echo esc_url( $product_image['url'] ); ?>"
                             alt="<?php echo esc_attr( $product_image['alt'] ); ?>"
@@ -166,14 +167,14 @@ $hero_button  = get_field( 'hero_button' );
                     <article class="news-item">
 
                         <h3>
-                            <a href="<?php the_permalink(); ?>">
-                                <?php the_title(); ?>
+                            <a href="<?php echo esc_url( get_permalink() ); ?>">
+                                <?php echo esc_html( get_the_title() ); ?>
                             </a>
                         </h3>
 
                         <?php the_excerpt(); ?>
 
-                        <a href="<?php the_permalink(); ?>">
+                        <a href="<?php echo esc_url( get_permalink() ); ?>">
                             Läs mer →
                         </a>
 
@@ -195,4 +196,5 @@ $hero_button  = get_field( 'hero_button' );
 
 </main>
 
-<?php get_footer(); ?>
+<?php
+get_footer();
