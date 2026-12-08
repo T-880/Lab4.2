@@ -1,7 +1,9 @@
 <?php
 /**
  * Template Name: Standardsida
- * Description: En enkel sidmall med introduktion och vitt innehållsblock.
+ * Description: En enkel sidmall med introduktion och innehållsblock.
+ *
+ * @package Vinylhornan
  */
 
 get_header();
@@ -16,8 +18,6 @@ get_header();
 
         <!-- Sidans introduktion -->
         <section class="page-intro">
-
-            <p class="eyebrow">Om utvecklingsarbetet</p>
 
             <h1><?php the_title(); ?></h1>
 
@@ -34,5 +34,4 @@ get_header();
 
 </main>
 
-<?php
-get_footer();
+<?php get_footer(); ?>
