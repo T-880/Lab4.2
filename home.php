@@ -9,23 +9,31 @@
  */
 
 get_header();
+
+// Hämtar ID för WordPress registrerade inläggssida.
+$news_page_id = get_option( 'page_for_posts' );
 ?>
 
 <main>
 
+    <!-- Nyhetsöversiktens introduktion -->
     <section class="page-intro">
 
-        <p class="eyebrow">Senaste nytt</p>
+        <p class="eyebrow">
+            <?php echo esc_html( get_field( 'news_eyebrow', $news_page_id ) ); ?>
+        </p>
 
-        <h1>Nyheter</h1>
+        <h1>
+            <?php echo esc_html( get_field( 'news_title', $news_page_id ) ); ?>
+        </h1>
 
         <p>
-            Här hittar du de senaste nyheterna från Vinylhörnan.
-            Läs om nya skivsläpp, sortiment och vad som händer i butiken.
+            <?php echo esc_html( get_field( 'news_intro', $news_page_id ) ); ?>
         </p>
 
     </section>
 
+    <!-- Nyhetsartiklar -->
     <section class="news-list section">
 
         <?php if ( have_posts() ) : ?>
@@ -79,5 +87,4 @@ get_header();
 
 </main>
 
-<?php
-get_footer();
+<?php get_footer(); ?>
