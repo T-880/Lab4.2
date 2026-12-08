@@ -1,6 +1,8 @@
 <?php
 /**
  * Mall för enskilda nyheter och blogginlägg.
+ *
+ * @package Vinylhornan
  */
 
 get_header();
@@ -16,7 +18,12 @@ get_header();
         <!-- Introduktion med rubrik och datum -->
         <section class="single-post-header">
 
-            <p class="eyebrow">Senaste nytt</p>
+            <p class="eyebrow">
+                <?php
+                $news_page_id = get_option( 'page_for_posts' );
+                echo esc_html( get_field( 'news_eyebrow', $news_page_id ) );
+                ?>
+            </p>
 
             <h1><?php the_title(); ?></h1>
 
@@ -43,9 +50,11 @@ get_header();
 
             <!-- Tillbaka till nyhetsöversikten -->
             <div class="single-post-navigation">
-                <a href="<?php echo esc_url( home_url( '/nyheter/' ) ); ?>">
+
+                <a href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ); ?>">
                     &larr; Tillbaka till nyheter
                 </a>
+
             </div>
 
         </article>
@@ -54,5 +63,4 @@ get_header();
 
 </main>
 
-<?php
-get_footer();
+<?php get_footer(); ?>

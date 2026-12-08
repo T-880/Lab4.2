@@ -1,3 +1,11 @@
+<?php
+/**
+ * Temats sidhuvud.
+ *
+ * @package Vinylhornan
+ */
+?>
+
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 
@@ -30,7 +38,7 @@
             array(
                 'theme_location' => 'main-menu',
                 'container'      => false,
-                'fallback_cb'    => false
+                'fallback_cb'    => false,
             )
         );
         ?>
