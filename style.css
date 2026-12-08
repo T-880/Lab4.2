@@ -646,3 +646,38 @@ section {
     }
 
 }
+
+/* =========================
+   13. Standardsida
+========================= */
+
+.standard-content {
+    max-width: 850px;
+    margin: 40px auto 60px;
+    padding: 40px;
+    background-color: var(--white);
+    border-radius: 8px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.standard-content h2 {
+    font-size: 1.6rem;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.standard-content p {
+    margin-bottom: 20px;
+}
+
+/* Responsiv design */
+
+@media (max-width: 768px) {
+
+    .standard-content {
+        margin: 25px 6% 40px;
+        padding: 25px;
+    }
+
+}
