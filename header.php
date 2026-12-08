@@ -20,17 +20,20 @@
 
 <?php wp_body_open(); ?>
 
+<!-- Sidhuvud med logotyp och huvudmeny -->
 <header class="site-header">
 
+    <!-- Logotyp som länkar till startsidan -->
     <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo">
 
         <img
             src="<?php echo esc_url( get_template_directory_uri() . '/images/logo.png' ); ?>"
-            alt="<?php bloginfo( 'name' ); ?>"
+            alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
         >
 
     </a>
 
+    <!-- Huvudmeny som administreras via WordPress -->
     <nav class="main-nav" aria-label="Huvudmeny">
 
         <?php
