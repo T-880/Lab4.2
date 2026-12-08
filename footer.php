@@ -1,13 +1,25 @@
 <footer class="site-footer">
 
-    <p>
-        &copy; <?php echo esc_html( wp_date( 'Y' ) ); ?>
-        Vinylhörnan. Alla rättigheter förbehållna.
-    </p>
+    <?php if ( is_active_sidebar( 'footer-1' ) ) : ?>
 
-    <a href="<?php echo esc_url( home_url( '/ai-redovisning/' ) ); ?>">
-        AI-redovisning
-    </a>
+        <div class="footer-widgets">
+            <?php dynamic_sidebar( 'footer-1' ); ?>
+        </div>
+
+    <?php endif; ?>
+
+    <div class="footer-bottom">
+
+        <p>
+            &copy; <?php echo esc_html( wp_date( 'Y' ) ); ?>
+            Vinylhörnan. Alla rättigheter förbehållna.
+        </p>
+
+        <a href="<?php echo esc_url( home_url( '/ai-redovisning/' ) ); ?>">
+            AI-redovisning
+        </a>
+
+    </div>
 
 </footer>
 

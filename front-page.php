@@ -1,60 +1,56 @@
 <?php
 /**
  * Mall för Vinylhörnans startsida.
+ *
+ * @package Vinylhornan
  */
 
 get_header();
+
+// Hämta innehåll från ACF.
+$hero_eyebrow = get_field( 'hero_eyebrow' );
+$hero_title   = get_field( 'hero_title' );
+$hero_text    = get_field( 'hero_text' );
+$hero_button  = get_field( 'hero_button' );
+
 ?>
 
 <main>
 
     <!-- Startsida -->
     <section class="hero">
-
         <div class="hero-content">
 
-            <p class="eyebrow">Välkommen till Vinylhörnan</p>
-
-            <h1>Musik på riktigt.</h1>
-
-            <p>
-                Upptäck magin med vinyl. Hos oss hittar du klassiska
-                album, nya favoriter och skivor som förtjänar en plats
-                i din samling.
+            <p class="eyebrow">
+                <?php echo esc_html( $hero_eyebrow ); ?>
             </p>
 
-            <a href="<?php echo esc_url(home_url('/kontakt/')); ?>" class="button">
-                Kontakta oss
+            <h1><?php echo esc_html( $hero_title ); ?></h1>
+
+            <p><?php echo esc_html( $hero_text ); ?></p>
+
+            <a href="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>" class="button">
+                <?php echo esc_html( $hero_button ); ?>
             </a>
 
         </div>
-
     </section>
 
     <!-- Presentation av företaget -->
     <section class="about section">
-
         <div class="section-content">
 
-            <p class="eyebrow">Om oss</p>
-
-            <h2>Mer än bara en skivbutik</h2>
-
-            <p>
-                Vinylhörnan är en fristående skivbutik för alla som
-                älskar musik. Vi brinner för vinylskivor och vill
-                göra det enkelt att upptäcka både gamla klassiker
-                och nya musikaliska favoriter.
+            <p class="eyebrow">
+                <?php echo esc_html( get_field( 'about_eyebrow' ) ); ?>
             </p>
 
-            <p>
-                Oavsett om du är en erfaren vinylsamlare eller
-                precis har köpt din första skivspelare hjälper
-                vi dig att hitta rätt musik.
-            </p>
+            <h2><?php echo esc_html( get_field( 'about_title' ) ); ?></h2>
+
+            <p><?php echo esc_html( get_field( 'about_text_1' ) ); ?></p>
+
+            <p><?php echo esc_html( get_field( 'about_text_2' ) ); ?></p>
 
         </div>
-
     </section>
 
     <!-- Produkter -->
@@ -62,48 +58,42 @@ get_header();
 
         <div class="section-heading">
 
-            <p class="eyebrow">Vårt sortiment</p>
+            <p class="eyebrow">
+                <?php echo esc_html( get_field( 'products_eyebrow' ) ); ?>
+            </p>
 
-            <h2>Hitta din nästa favorit</h2>
+            <h2><?php echo esc_html( get_field( 'products_title' ) ); ?></h2>
 
-            <p>Vi erbjuder vinyl inom flera olika musikgenrer.</p>
+            <p><?php echo esc_html( get_field( 'products_intro' ) ); ?></p>
 
         </div>
 
         <div class="product-grid">
 
-            <article class="product-card">
+            <?php for ( $i = 1; $i <= 3; $i++ ) : ?>
 
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/rock.jpg'); ?>"
-                    alt="Samling av rockalbum på vinyl">
+                <?php
+                $product_title = get_field( 'product_' . $i . '_title' );
+                $product_text  = get_field( 'product_' . $i . '_text' );
+                $product_image = get_field( 'product_' . $i . '_image' );
+                ?>
 
-                <h3>Rock &amp; Metal</h3>
+                <article class="product-card">
 
-                <p>Ikoniska album och tidlösa riff för rockälskaren.</p>
+                    <?php if ( ! empty( $product_image ) ) : ?>
+                        <img
+                            src="<?php echo esc_url( $product_image['url'] ); ?>"
+                            alt="<?php echo esc_attr( $product_image['alt'] ); ?>"
+                        >
+                    <?php endif; ?>
 
-            </article>
+                    <h3><?php echo esc_html( $product_title ); ?></h3>
 
-            <article class="product-card">
+                    <p><?php echo esc_html( $product_text ); ?></p>
 
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/pop.jpg'); ?>"
-                    alt="Vinylskivor inom popmusik">
+                </article>
 
-                <h3>Pop</h3>
-
-                <p>Från stora klassiker till dagens populäraste artister.</p>
-
-            </article>
-
-            <article class="product-card">
-
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/jazz.jpg'); ?>"
-                    alt="Jazzskivor i en vinylsamling">
-
-                <h3>Jazz &amp; Soul</h3>
-
-                <p>Varmt ljud och tidlösa inspelningar.</p>
-
-            </article>
+            <?php endfor; ?>
 
         </div>
 
@@ -114,32 +104,31 @@ get_header();
 
         <div class="staff-content">
 
-            <p class="eyebrow">Människorna bakom musiken</p>
-
-            <h2>Vi som älskar vinyl</h2>
-
-            <p>
-                Bakom Vinylhörnan finns ett litet team med ett
-                stort musikintresse.
+            <p class="eyebrow">
+                <?php echo esc_html( get_field( 'staff_eyebrow' ) ); ?>
             </p>
+
+            <h2><?php echo esc_html( get_field( 'staff_title' ) ); ?></h2>
+
+            <p><?php echo esc_html( get_field( 'staff_intro' ) ); ?></p>
 
             <div class="staff-grid">
 
-                <article class="staff-card">
+                <?php for ( $i = 1; $i <= 2; $i++ ) : ?>
 
-                    <h3>Erik Andersson</h3>
+                    <article class="staff-card">
 
-                    <p>Butiksägare och vinylentusiast.</p>
+                        <h3>
+                            <?php echo esc_html( get_field( 'staff_' . $i . '_name' ) ); ?>
+                        </h3>
 
-                </article>
+                        <p>
+                            <?php echo esc_html( get_field( 'staff_' . $i . '_text' ) ); ?>
+                        </p>
 
-                <article class="staff-card">
+                    </article>
 
-                    <h3>Emma Lindström</h3>
-
-                    <p>Skivexpert med passion för soul och jazz.</p>
-
-                </article>
+                <?php endfor; ?>
 
             </div>
 
@@ -163,15 +152,15 @@ get_header();
             <?php
             $latest_news = new WP_Query(
                 array(
-                    'post_type' => 'post',
+                    'post_type'      => 'post',
                     'posts_per_page' => 3,
                 )
             );
             ?>
 
-            <?php if ($latest_news->have_posts()): ?>
+            <?php if ( $latest_news->have_posts() ) : ?>
 
-                <?php while ($latest_news->have_posts()): ?>
+                <?php while ( $latest_news->have_posts() ) : ?>
                     <?php $latest_news->the_post(); ?>
 
                     <article class="news-item">
@@ -194,7 +183,7 @@ get_header();
 
                 <?php wp_reset_postdata(); ?>
 
-            <?php else: ?>
+            <?php else : ?>
 
                 <p>Det finns ännu inga publicerade nyheter.</p>
 
@@ -206,5 +195,4 @@ get_header();
 
 </main>
 
-<?php
-get_footer();
+<?php get_footer(); ?>

@@ -681,3 +681,140 @@ section {
     }
 
 }
+
+/* =========================
+   14. Widget-yta i sidfoten
+========================= */
+
+.footer-widgets {
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-widget {
+    color: var(--white);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-widget-title {
+    display: block;
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.footer-widget p {
+    color: var(--white);
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Säkerställer att widgetens innehåll staplas */
+.footer-widget ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-widget li {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Sidfotens nedre del */
+
+.footer-bottom {
+    border-top: 1px solid #555;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin-bottom: 8px;
+}
+
+.footer-bottom a {
+    color: var(--accent);
+}
+
+/* Responsiv design */
+
+@media (max-width: 768px) {
+    .footer-widgets {
+        text-align: center;
+    }
+}
+
+/* =========================
+   15. Styling av öppettider
+========================= */
+
+/* Widgetens rubrik */
+.footer-widget h2,
+.footer-widget h3,
+.footer-widget h4 {
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+/* Öppettidernas text */
+.footer-widget p {
+    color: var(--white);
+    margin: 0 0 5px;
+    text-align: center;
+    display: block;
+}
+
+/* Säkerställer att blocken staplas */
+.footer-widget .wp-block-group,
+.footer-widget .wp-block-paragraph {
+    display: block;
+    width: 100%;
+}
+
+/* =========================
+   16. Korrigering av widgetens layout
+========================= */
+
+.footer-widgets {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+}
+
+/* Rubriken Öppettider */
+.footer-widget h2,
+.footer-widget h3,
+.footer-widget h4 {
+    display: block;
+    width: 100%;
+    color: var(--white);
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+/* Varje textblock får en egen rad */
+.footer-widget p,
+.footer-widget .wp-block-paragraph {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 0 0 5px;
+}

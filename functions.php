@@ -53,10 +53,11 @@ function vinylhornan_setup() {
 add_action( 'after_setup_theme', 'vinylhornan_setup' );
 
 /**
- * Registrerar ett widgetområde för sidokolumnen.
+ * Registrerar widgetområde för temat.
  */
 function vinylhornan_widgets_init() {
 
+    // Widgetområde för sidokolumnen.
     register_sidebar(
         array(
             'name'          => 'Sidokolumn',
@@ -65,6 +66,19 @@ function vinylhornan_widgets_init() {
             'before_widget' => '<section class="widget">',
             'after_widget'  => '</section>',
             'before_title'  => '<h3 class="widget-title">',
+            'after_title'   => '</h3>',
+        )
+    );
+
+    // Widgetområde för sidfoten.
+    register_sidebar(
+        array(
+            'name'          => 'Sidfot',
+            'id'            => 'footer-1',
+            'description'   => 'Widgetområde för sidfoten.',
+            'before_widget' => '<div class="footer-widget">',
+            'after_widget'  => '</div>',
+            'before_title'  => '<h3 class="footer-widget-title">',
             'after_title'   => '</h3>',
         )
     );
