@@ -1,12 +1,14 @@
 <?php
 /**
- * Vinylhörnan – Temafunktioner
+ * Vinylhörnan – Temafunktioner.
  *
  * @package Vinylhornan
  */
 
 /**
  * Laddar temats CSS.
+ *
+ * @since 1.0.0
  */
 function vinylhornan_enqueue_styles() {
     wp_enqueue_style(
@@ -20,6 +22,8 @@ add_action( 'wp_enqueue_scripts', 'vinylhornan_enqueue_styles' );
 
 /**
  * Aktiverar stöd för funktioner i temat.
+ *
+ * @since 1.0.0
  */
 function vinylhornan_setup() {
 
@@ -46,23 +50,25 @@ function vinylhornan_setup() {
     // Registrerar huvudmenyn.
     register_nav_menus(
         array(
-            'main-menu' => 'Huvudmeny',
+            'main-menu' => esc_html__( 'Huvudmeny', 'vinylhornan' ),
         )
     );
 }
 add_action( 'after_setup_theme', 'vinylhornan_setup' );
 
 /**
- * Registrerar widgetområde för temat.
+ * Registrerar widgetområden för temat.
+ *
+ * @since 1.0.0
  */
 function vinylhornan_widgets_init() {
 
     // Widgetområde för sidokolumnen.
     register_sidebar(
         array(
-            'name'          => 'Sidokolumn',
+            'name'          => esc_html__( 'Sidokolumn', 'vinylhornan' ),
             'id'            => 'sidebar-1',
-            'description'   => 'Widgetområde för sidokolumnen.',
+            'description'   => esc_html__( 'Widgetområde för sidokolumnen.', 'vinylhornan' ),
             'before_widget' => '<section class="widget">',
             'after_widget'  => '</section>',
             'before_title'  => '<h3 class="widget-title">',
@@ -73,9 +79,9 @@ function vinylhornan_widgets_init() {
     // Widgetområde för sidfoten.
     register_sidebar(
         array(
-            'name'          => 'Sidfot',
+            'name'          => esc_html__( 'Sidfot', 'vinylhornan' ),
             'id'            => 'footer-1',
-            'description'   => 'Widgetområde för sidfoten.',
+            'description'   => esc_html__( 'Widgetområde för sidfoten.', 'vinylhornan' ),
             'before_widget' => '<div class="footer-widget">',
             'after_widget'  => '</div>',
             'before_title'  => '<h3 class="footer-widget-title">',

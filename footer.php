@@ -1,3 +1,11 @@
+<?php
+/**
+ * Temats sidfot.
+ *
+ * @package Vinylhornan
+ */
+?>
+
 <footer class="site-footer">
 
     <?php if ( is_active_sidebar( 'footer-1' ) ) : ?>
@@ -12,7 +20,7 @@
 
         <p>
             &copy; <?php echo esc_html( wp_date( 'Y' ) ); ?>
-            Vinylhörnan. Alla rättigheter förbehållna.
+            <?php bloginfo( 'name' ); ?>. Alla rättigheter förbehållna.
         </p>
 
         <a href="<?php echo esc_url( home_url( '/ai-redovisning/' ) ); ?>">
