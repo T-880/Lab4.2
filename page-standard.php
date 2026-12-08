@@ -9,8 +9,10 @@
 get_header();
 ?>
 
+<!-- Sidans huvudinnehåll -->
 <main class="standard-page">
 
+    <!-- WordPress Loop -->
     <?php
     while ( have_posts() ) :
         the_post();
@@ -19,11 +21,12 @@ get_header();
         <!-- Sidans introduktion -->
         <section class="page-intro">
 
+            <!-- Sidans rubrik hämtas från WordPress -->
             <h1><?php the_title(); ?></h1>
 
         </section>
 
-        <!-- Sidans innehåll -->
+        <!-- Sidans innehåll från WordPress-redigeraren -->
         <article class="standard-content">
 
             <?php the_content(); ?>
@@ -34,4 +37,6 @@ get_header();
 
 </main>
 
-<?php get_footer(); ?>
+<?php
+get_footer();
+?>

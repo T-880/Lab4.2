@@ -9,25 +9,31 @@
 get_header();
 ?>
 
+<!-- Sidans huvudinnehåll -->
 <main class="content-section section">
 
     <div class="page-with-sidebar">
 
+        <!-- Sidans huvudsakliga innehåll -->
         <article class="page-content">
 
+            <!-- WordPress Loop -->
             <?php
             while ( have_posts() ) :
                 the_post();
             ?>
 
+                <!-- Sidans rubrik -->
                 <h1><?php the_title(); ?></h1>
 
+                <!-- Sidans innehåll från WordPress-redigeraren -->
                 <?php the_content(); ?>
 
             <?php endwhile; ?>
 
         </article>
 
+        <!-- Visar sidopanelen om widgetområdet innehåller aktiva widgets -->
         <?php if ( is_active_sidebar( 'sidebar-1' ) ) : ?>
 
             <aside class="sidebar">
@@ -42,4 +48,6 @@ get_header();
 
 </main>
 
-<?php get_footer(); ?>
+<?php
+get_footer();
+?>

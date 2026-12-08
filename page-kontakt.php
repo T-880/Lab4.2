@@ -9,6 +9,7 @@
 get_header();
 ?>
 
+<!-- Sidans huvudinnehåll -->
 <main>
 
     <!-- Introduktion -->
@@ -31,6 +32,7 @@ get_header();
     <!-- Kontaktinformation och formulär -->
     <section class="contact-section section">
 
+        <!-- Kontaktuppgifter -->
         <div class="contact-info">
 
             <h2>
@@ -43,6 +45,7 @@ get_header();
 
             <div class="contact-details">
 
+                <!-- Adress -->
                 <h3>
                     <?php echo esc_html( get_field( 'contact_address_label' ) ); ?>
                 </h3>
@@ -51,6 +54,7 @@ get_header();
                     <?php echo nl2br( esc_html( get_field( 'contact_address' ) ) ); ?>
                 </p>
 
+                <!-- E-postadress -->
                 <h3>
                     <?php echo esc_html( get_field( 'contact_email_label' ) ); ?>
                 </h3>
@@ -67,6 +71,7 @@ get_header();
                     <?php endif; ?>
                 </p>
 
+                <!-- Telefonnummer -->
                 <h3>
                     <?php echo esc_html( get_field( 'contact_phone_label' ) ); ?>
                 </h3>
@@ -83,6 +88,7 @@ get_header();
                     <?php endif; ?>
                 </p>
 
+                <!-- Öppettider -->
                 <h3>
                     <?php echo esc_html( get_field( 'contact_hours_label' ) ); ?>
                 </h3>
@@ -95,6 +101,7 @@ get_header();
 
         </div>
 
+        <!-- Kontaktformulär -->
         <div class="contact-form-container">
 
             <h2>
@@ -102,6 +109,7 @@ get_header();
             </h2>
 
             <?php
+            // Hämtar kontaktformuläret från Contact Form 7.
             echo do_shortcode(
                 '[contact-form-7 id="6bdfeec" title="Kontaktformulär 1"]'
             );
@@ -113,4 +121,6 @@ get_header();
 
 </main>
 
-<?php get_footer(); ?>
+<?php
+get_footer();
+?>
