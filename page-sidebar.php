@@ -2,6 +2,8 @@
 /**
  * Template Name: Sida med sidopanel
  * Description: En sidmall med innehåll och en widget-yta.
+ *
+ * @package Vinylhornan
  */
 
 get_header();
@@ -26,23 +28,18 @@ get_header();
 
         </article>
 
-        <aside class="sidebar">
+        <?php if ( is_active_sidebar( 'sidebar-1' ) ) : ?>
 
-            <?php if ( is_active_sidebar( 'sidebar-1' ) ) : ?>
+            <aside class="sidebar">
 
                 <?php dynamic_sidebar( 'sidebar-1' ); ?>
 
-            <?php else : ?>
+            </aside>
 
-                <p>Här visas sidopanelens innehåll.</p>
-
-            <?php endif; ?>
-
-        </aside>
+        <?php endif; ?>
 
     </div>
 
 </main>
 
-<?php
-get_footer();
+<?php get_footer(); ?>
