@@ -3,17 +3,22 @@
  * Grundmall för Vinylhörnan.
  *
  * Används när ingen mer specifik mall finns.
+ *
+ * @package Vinylhornan
  */
 
 get_header();
 ?>
 
+<!-- Huvudinnehåll -->
 <main class="section">
 
+    <!-- Sidans rubrik -->
     <div class="section-heading">
-        <h1><?php bloginfo( 'name' ); ?></h1>
+        <h1><?php echo esc_html( get_bloginfo( 'name' ) ); ?></h1>
     </div>
 
+    <!-- Visar publicerade inlägg -->
     <?php if ( have_posts() ) : ?>
 
         <?php while ( have_posts() ) : ?>
@@ -27,12 +32,15 @@ get_header();
                     </a>
                 </h2>
 
+                <!-- Utvald bild -->
                 <?php if ( has_post_thumbnail() ) : ?>
                     <?php the_post_thumbnail( 'large' ); ?>
                 <?php endif; ?>
 
+                <!-- Utdrag ur inlägget -->
                 <?php the_excerpt(); ?>
 
+                <!-- Länk till hela inlägget -->
                 <a href="<?php the_permalink(); ?>">
                     Läs mer →
                 </a>
