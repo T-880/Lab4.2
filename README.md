@@ -17,12 +17,14 @@ https://studenter.miun.se/~antr2501/writeable/lab4.2/
 https://studenter.miun.se/~antr2501/writeable/lab4.2/wp-admin/
 
 **Admin-logg in:**
-Användarnamn: vhadmin
-Lösenord: vhadmin123456789!
+
+- Användarnamn: vhadmin
+- Lösenord: vhadmin123456789!
 
 **Redaktör-logg in:**
-Användarnamn: vhred
-Lösenord: vhred123456789!
+
+- Användarnamn: vhred
+- Lösenord: vhred123456789!
 
 ## Tekniker
 
